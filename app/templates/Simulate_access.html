@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Simulations</title>
+</head>
+<body>
+    <h2>Simulate Access table</h2>
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{form}}
+        <button type="submit" class="btn btn-primary">Simulate Access</button>
+    </form>
+    {% if results %}
+    <table border="1">
+        <tr>
+            <th>Employee id</th>
+            <th>Employee Room</th>
+            <th>Access check</th>
+            <th>permission </th>
+            <th>Explanation </th>
+        </tr>
+        {% for r in results %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.room }}</td>
+            <td>{{ r.access_level }}</td>
+            <td>{{ r.permission }}</td>
+            <td>{{ r.explanation }}</td>
+        </tr>
+        {% endfor %}        
+    </table>
+    {% endif %}
+</body>
+</html>
